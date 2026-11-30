@@ -80,6 +80,7 @@ function binToSmd(u8) { const blocks = Math.ceil(u8.length / 16384);
 // --- BPS ----------------------------------------------------------------
 function b64ToBytes(s) { const bin = atob(s), out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+function wrongRom(message) { const e = new Error(message); e.code = "WRONG_ROM"; return e; }
 function bpsApply(patch, source) {
   let pos = 0;
   const num = () => { let v = 0, shift = 1; for (;;) { const x = patch[pos++]; v += (x & 0x7F) * shift;
@@ -91,9 +92,9 @@ function bpsApply(patch, source) {
   const dv = new DataView(patch.buffer, patch.byteOffset + patch.length - 12, 12);
   const srcCrc = dv.getUint32(0, true), tgtCrc = dv.getUint32(4, true), patCrc = dv.getUint32(8, true);
   if (crc32(patch.subarray(0, patch.length - 4)) !== patCrc) throw new Error("embedded patch is corrupt");
-  if (source.length !== ns) throw new Error("size " + source.length.toLocaleString() + " bytes, expected " + ns.toLocaleString());
+  if (source.length !== ns) throw wrongRom("size " + source.length.toLocaleString() + " bytes, expected " + ns.toLocaleString());
   const got = crc32(source);
-  if (got !== srcCrc) throw new Error("CRC32 " + hex8(got) + ", expected " + hex8(srcCrc));
+  if (got !== srcCrc) throw wrongRom("CRC32 " + hex8(got) + ", expected " + hex8(srcCrc));
   const tgt = new Uint8Array(nt); let out = 0, sRel = 0, tRel = 0; const end = patch.length - 12;
   while (pos < end) { const d = num(), cmd = d & 3, len = Math.floor(d / 4) + 1;
     if (cmd === 0) { tgt.set(source.subarray(out, out + len), out); out += len; }
@@ -108,9 +109,12 @@ function bpsApply(patch, source) {
 const logEl = document.getElementById("log"), outEl = document.getElementById("out"), drop = document.getElementById("drop");
 function log(msg, cls) { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = msg; logEl.appendChild(d); }
 function reset() { logEl.textContent = ""; outEl.textContent = ""; }
+const TEMPLATE_ERROR = "This is an unbuilt patcher template. Open Patcher.html from the release ZIP instead.";
+if (PATCH_B64.startsWith("@PATCH_")) { reset(); log(TEMPLATE_ERROR, "err"); }
 
 // Returns the patched plain binary plus whether the input was interleaved.
 function patchBuffer(buf, name) {
+  if (PATCH_B64.startsWith("@PATCH_")) throw new Error(TEMPLATE_ERROR);
   let rom = new Uint8Array(buf);
   log("Loaded " + name + " (" + rom.length.toLocaleString() + " bytes)");
   const smd = isSmd(rom);
@@ -135,7 +139,7 @@ function handle(file) { reset();
       links.forEach(a => outEl.appendChild(a));
       log("Save in whichever format your emulator or flash cart expects; both hold the same game."); })
     .catch(e => { log("Could not patch this file: " + e.message, "err");
-      log("This patch needs the unmodified @GAME@ ROM.@HINT@"); }); }
+      if (e.code === "WRONG_ROM") log("This patch needs the unmodified @GAME@ ROM.@HINT@"); }); }
 
 document.getElementById("file").addEventListener("change", e => { if (e.target.files[0]) handle(e.target.files[0]); });
 ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));

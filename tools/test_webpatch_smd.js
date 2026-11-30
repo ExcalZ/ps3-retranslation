@@ -11,6 +11,10 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const element = () => ({ addEventListener() {}, appendChild() {} });
 const context = { document: { getElementById: element, createElement: element }, window: {}, atob };
 vm.runInNewContext(script, context);
+assert.throws(
+  () => context.window.__patchBuffer(new ArrayBuffer(0), "any-rom.md"),
+  /unbuilt patcher template/,
+);
 
 for (const length of [786432, 789624, 4194304]) {
   const bin = new Uint8Array(length);
@@ -57,5 +61,19 @@ for (const name of fs.readdirSync(releaseDir).filter(name => /^PS3_Retranslation
   const decoded = vm.runInNewContext("smdToBin", releaseContext)(smd);
   assert.deepEqual(Buffer.from(decoded.subarray(0, bin.length)), Buffer.from(bin));
   assert.ok(decoded.subarray(bin.length).every(byte => byte === 0xff));
+
+  // Exercise the current template too; packaged pages may predate template edits.
+  const patchBase64 = fs.readFileSync(path.join(path.dirname(page), `${name}.bps`)).toString("base64");
+  const currentScript = script.replace('"@PATCH_B64@"', JSON.stringify(patchBase64));
+  const currentContext = { document: context.document, window: {}, atob };
+  vm.runInNewContext(currentScript, currentContext);
+  const currentResult = currentContext.window.__patchBuffer(source.buffer, "ps3original.bin");
+  assert.deepEqual(Buffer.from(currentResult.bin), Buffer.from(bin));
+  const wrongSource = source.slice();
+  wrongSource[0] ^= 1;
+  assert.throws(
+    () => currentContext.window.__patchBuffer(wrongSource.buffer, "wrong.md"),
+    error => error.code === "WRONG_ROM" && /CRC32/.test(error.message),
+  );
   console.log(`${name} patcher produces the expected ROM in BIN and SMD formats`);
 }
