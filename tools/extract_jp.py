@@ -8,7 +8,7 @@ their stat records). The menu strings pair by index after their position headers
 battle and shop messages need explicit maps because the JP script has lines the US
 merged or dropped (`jp_extra` on a segment lists the unpaired JP lines, in order, for
 the translator). Names for the credits and equipment slots are left for the
-translator. The ending transmissions have an explicit map because 40 Japanese
+translator. The ending transmissions have an explicit map because 42 Japanese
 lines are reflowed into 48 English lines.
 """
 import json
@@ -31,6 +31,7 @@ JP_BATTLE = 0x3D8FA
 JP_SHOPS_TECHTYPES = {0: 0x3DD64, 1: 0x3DD71, 2: 0x3DD7E, 3: 0x3DD8A}   # Melee/Order/Heal/Time
 JP_SHOPS = 0x3DD8A
 JP_MONITOR = 0x30E70
+JP_MONITOR_LINES = 42   # Aron's ending closes with the London sign-off, lines 40-41
 
 # English `namestrings` indices 0-13, 14-27, 28-41 and 42-47 are the four
 # endings. Some English lines split a Japanese line, so repeating that source
@@ -42,7 +43,7 @@ MONITOR_JP_MAP = (
     (19,), (20,), (21,), (22,), (22,), (23,),
     (24,), (24,), (26, 27), (26,), (27,), (28,), (29,), (30,),
     (31,), (32,), (33,), (35,), (34,), (34,),
-    (36,), (37,), (38, 39), (38,), (39,), (39,),
+    (36,), (37,), (38,), (38, 39), (40,), (41,),
 )
 
 
@@ -88,7 +89,7 @@ def clean_menu(text):
 
 def assign_monitor(segs, jp):
     """Pair each reflowed English ending line with its Japanese source."""
-    monitor = [clean(t) for _, t in strings(jp, JP_MONITOR, 40)]
+    monitor = [clean(t) for _, t in strings(jp, JP_MONITOR, JP_MONITOR_LINES)]
     runs = segs['namestrings']['runs']
     assert len(runs) == len(MONITOR_JP_MAP) == 48
     for r, indices in zip(runs, MONITOR_JP_MAP):

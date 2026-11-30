@@ -1676,8 +1676,8 @@
      "addr": "310E0",
      "hex": "5468697320697320746865204c6f6e646f6efc",
      "us": "This is the London",
-     "en": "Visitors from space...",
-     "jp": "。。。わたしたちは、あなたたち うちゅうのかたを / かんげいします。どうか おうとうしてください。"
+     "en": "...We welcome you, visitors",
+     "jp": "。。。わたしたちは、あなたたち うちゅうのかたを"
     },
     {
      "id": "namestrings#045",
@@ -1686,8 +1686,8 @@
      "addr": "310F4",
      "hex": "436f6d6d756e69636174696f6e732043656e746572206f6efc",
      "us": "Communications Center on",
-     "en": "...We welcome you.",
-     "jp": "。。。わたしたちは、あなたたち うちゅうのかたを"
+     "en": "from space. Please respond...",
+     "jp": "。。。わたしたちは、あなたたち うちゅうのかたを / かんげいします。どうか おうとうしてください。"
     },
     {
      "id": "namestrings#046",
@@ -1696,8 +1696,8 @@
      "addr": "3110E",
      "hex": "4561727468206f662074686520536f6c2073797374656d2efc",
      "us": "Earth of the Sol system.",
-     "en": "Please respond to us...",
-     "jp": "かんげいします。どうか おうとうしてください。"
+     "en": "...This is the Earth Federation",
+     "jp": "。。。こちらは、ちきゅうれんぽう"
     },
     {
      "id": "namestrings#047",
@@ -1706,9 +1706,8 @@
      "addr": "31128",
      "hex": "4f76657220616e64206f75742efc",
      "us": "Over and out.",
-     "en": " ",
-     "jp": "かんげいします。どうか おうとうしてください。",
-     "note": "Blank padding preserves the six-line ending table; the Japanese message ends after the reply request."
+     "en": "London Communications Center...",
+     "jp": "ロンドン つうしんセンター。。。"
     }
    ]
   },
@@ -4248,7 +4247,7 @@
      "addr": "3BF9E",
      "hex": "456d6972fc",
      "us": "Emir",
-     "en": "Cryon",
+     "en": "Cryion",
      "jp": "クライオン"
     },
     {

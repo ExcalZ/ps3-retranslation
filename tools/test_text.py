@@ -46,7 +46,7 @@ def main():
     assert 'jp_extra' not in monitor
     if os.path.exists(jp_rom):
         sources = [extract_jp.clean(t) for _, t in extract_jp.strings(
-            rom, extract_jp.JP_MONITOR, 40)]
+            rom, extract_jp.JP_MONITOR, extract_jp.JP_MONITOR_LINES)]
         for r, indices in zip(monitor['runs'], extract_jp.MONITOR_JP_MAP):
             assert r.get('jp') == ' / '.join(sources[i] for i in indices), r['id']
         print('  48 ending lines retain their JP source')

@@ -58065,25 +58065,25 @@ loc_310CA:
 	even
 	
 loc_310E0:
-	dc.b	"Visitors from space..."
+	dc.b	"...We welcome you, visitors"
 	dc.b	$FC
 	
 	even
 	
 loc_310F4:
-	dc.b	"...We welcome you."
+	dc.b	"from space. Please respond..."
 	dc.b	$FC
 	
 	even
 	
 loc_3110E:
-	dc.b	"Please respond to us..."
+	dc.b	"...This is the Earth Federation"
 	dc.b	$FC
 	
 	align 2
 	
 loc_31128:
-	dc.b	" "
+	dc.b	"London Communications Center..."
 	dc.b	$FC
 	
 	even
@@ -70336,7 +70336,7 @@ EnemyName_Mazrbot:	dc.b	"Evil Walker"
 	dc.b	$FC
 EnemyName_Fazrbot:	dc.b	"Death Walker"
 	dc.b	$FC
-EnemyName_Emir:	dc.b	"Cryon"
+EnemyName_Emir:	dc.b	"Cryion"
 	dc.b	$FC
 EnemyName_Sheik:	dc.b	"Sholdim"
 	dc.b	$FC
