@@ -220,6 +220,8 @@ renderer does - so a name has 88 px on every list; the proofreader's item
 budget stays the field menu's 80 px, the tighter of the two. The shop
 prompts were already proportional (the dialogue rows).
 
+With `shop_equip_compare` (`ext/shopequip.asm`) the weapon and armor shops get a window under the portrait (columns 2-10, bottom border on row 19): while the buy list is up, "Can equip" and each member with a mark for the item under the cursor (up/right/down: raises, keeps or lowers Attack, or Defense in the armor shop; none: cannot equip it); at "Who will carry it?", Attack/Defense/Speed now and with the item for the member under that cursor. It is not a stock window: after each store routine (`SH_Loop`, hooked at `Store_MainLoop`) it is drawn straight into the plane A buffer and VRAM, chosen by whether the buy list's or the Who? list's corner cell is on screen while buying (`$22(a6)` = 0), and never from routine `$68` on (the purchase, "Thank you", "anything else?"), where the stock Who? list lingers. Its title, labels (menus#015) and names are pooled lines at `$3B0-$3ED` rendered into a scratch buffer at `$FFFFFA20`; the three mark tiles are `$3EE-$3F0`. `work/scripts/shopequip.py` checks every mark and number against a model of the Equip screen's rules.
+
 ## The battle box
 
 The battle screens (`map_id` `$232` and Dark Falz's `$3B2`) load their art: the shared

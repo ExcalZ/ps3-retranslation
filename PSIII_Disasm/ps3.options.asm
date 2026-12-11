@@ -68,6 +68,12 @@ vwf_menu = 1
 ; Proportional item names in the shops' buy and sell lists (needs vwf_dialogue).
 vwf_shop = 1
 
+; The weapon and armor shops show who can equip the item under the cursor and
+; whether it raises, keeps or lowers their Attack (Defense in the armor shop);
+; at "Who will carry it?", Attack, Defense and Speed now and with the item for
+; the member under the cursor (ext/shopequip.asm; needs vwf_shop).
+shop_equip_compare = 1
+
 ; Proportional text in the battle box: the enemy-group row, the character
 ; names of the stat window and the item and technique lists (needs vwf_dialogue).
 vwf_battle = 1

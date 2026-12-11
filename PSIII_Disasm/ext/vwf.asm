@@ -1350,6 +1350,11 @@ VWFShop_Table:
 	dc.w	$9C9E, $38, 4, 12, 12, $322	; four-slot save/load list (game select and church)
 	endif
 	dc.w	$268A, $100, 4, 8, 8, $352	; Technique Distributor's four translated technique names
+	if shop_equip_compare
+	dc.w	SH_TEXT&$FFFF, $20, 1, 0, 7, $3B0		; the weapon and armor shops' "Can equip"
+	dc.w	(SH_TEXT+SH_LABELS)&$FFFF, $20, 5, 0, 7, $3B7	; Attack, Defense, Speed on lines 0, 2, 4
+	dc.w	(SH_TEXT+SH_NAMES)&$FFFF, $20, 5, 0, 4, $3DA	; the party's names (ext/shopequip.asm; marks $3EE-$3F0)
+	endif
 	dc.w	0
 	endif
 

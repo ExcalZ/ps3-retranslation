@@ -13806,8 +13806,12 @@ Store_MainLoop:
 	bsr.w	WaitVBlankAndGamePause
 	move.w	(game_general_routine).w, d0
 	bmi.s	MainGameStore_Exit
+	if shop_equip_compare
+	jmp	(SH_Loop).l		; the routine, then who can equip the item (ext/shopequip.asm)
+	else
 	bsr.w	ProcessStoreRoutines
 	bra.s	Store_MainLoop
+	endif
 
 MainGameStore_Exit:
 	move.w	$18(a6), (map_id).w
@@ -116820,6 +116824,7 @@ TechniqueNameData_End:
 	if fix_ending_transmission
 	include "ext/ending.asm"
 	endif
+	include "ext/shopequip.asm"
 	even
 
 EndOfRom:

@@ -36,6 +36,10 @@ which is what lets the Japanese script be carried over in full.
                         scrolling speed
   Battle targeting .... Left moves to the previous target for Items,
                         Techniques and Defend
+  Shops ............... weapon and armor shops show who can equip an item and
+                        whether it raises or lowers their Attack or Defense;
+                        at "Who will carry it?" Attack, Defense and Speed are
+                        compared with and without it
   Battle background ... the scrolling ground of the Japanese release is back
   Prologue ............ narration letters have a shadow for readability
   Technique Distributor the distribution box stays on screen at high levels

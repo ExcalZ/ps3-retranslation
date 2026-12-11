@@ -60,3 +60,22 @@ SaveSlots_Status = SaveSlots_RAM		; 4 words: 0 empty/bad, 4 fine (the $60(a6) va
 SaveSlots_Names  = SaveSlots_RAM+$10	; 4 x 10 bytes: name copied from the slot, $FC-terminated
 SaveSlots_List   = SaveSlots_RAM+$40	; the four-row list text, up to $60 bytes
 SaveSlots_RAM_End = SaveSlots_RAM+$A0
+
+; shop_equip_compare (ext/shopequip.asm): the window's text lines, rendered
+; through the pooled path (VWFShop_Table) and copied - "Can equip", the
+; comparison labels' five lines and the five names, a mark row and a glyph row
+; of 8 cells each - the store's window context while they are rendered, and
+; the window's state.
+SH_RAM     = $FFFFFA20
+SH_TEXT    = SH_RAM		; 11 lines x $20
+SH_LABELS  = $20		; line offsets in SH_TEXT
+SH_NAMES   = $C0
+SH_Ctx     = SH_RAM+$160	; the first SH_CTX_LEN bytes of the context at $FFFFD280
+SH_CTX_LEN = $50
+SH_Prev    = SH_RAM+$1B0	; word: the routine before this frame's (0: a new visit)
+SH_State   = SH_RAM+$1B2	; word: 0 no window, 1 the party, 2 the comparison
+SH_Top     = SH_RAM+$1B4	; word: the window's top row
+SH_Item    = SH_RAM+$1B6	; word: the item the marks are for ($FFFF: none yet)
+SH_Member  = SH_RAM+$1B8	; word: the party slot compared
+SH_Key     = SH_RAM+$1BA	; word: the member (top nibble) and item compared
+SH_RAM_End = SH_RAM+$1BC	; below $FFFFFC00
