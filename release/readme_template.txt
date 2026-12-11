@@ -3,7 +3,7 @@
   PHANTASY STAR III: GENERATIONS OF DOOM
   English Retranslation
 
-  Version @VERSION@
+  Version @VERSION@@EDITION@
   Release Date: @DATE@
 
   Author: Excalibur_Z
@@ -43,7 +43,7 @@ which is what lets the Japanese script be carried over in full.
   Battle background ... the scrolling ground of the Japanese release is back
   Prologue ............ narration letters have a shadow for readability
   Technique Distributor the distribution box stays on screen at high levels
-                        (the original could crash there)
+                        (the original could crash there)@EXTRA_CHANGES@
 
 The Technique Distributor's graph is scaled to fit at high levels. Its shape
 shows the relative allocation; the displayed numbers are the exact values,

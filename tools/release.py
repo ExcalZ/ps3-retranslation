@@ -1,6 +1,6 @@
 """Package the retranslation: standard and no-parallax BPS patches, web patcher, readme.
 
-    python tools/release.py 1.0 [--rom ps3en.bin] [--allow-stale]
+    python tools/release.py 1.0 [--rom ps3en.bin] [--allow-stale] [--double-rewards]
 
 Writes release/PS3_Retranslation_v1.0/{PS3_Retranslation_v1.0.bps,
 PS3_Retranslation_v1.0_No_Battle_Parallax.bps, Patcher.html, readme.txt}
@@ -9,6 +9,10 @@ and release/PS3_Retranslation_v1.0.zip. The source is the stock US ROM
 and with tools/md/bps.py otherwise, re-applied, and the result must equal the ROM byte for
 byte. Refuses a ROM that differs from the last assembly. Every number in the readme is a
 @TOKEN@ filled from the files themselves, so the text cannot disagree with the patch.
+
+--double-rewards packages the 2x XP and meseta edition instead (a ROM built with
+sourcebuild.py --define double_rewards=1) as PS3_Retranslation_v1.0_2x_XP_Meseta; the
+listing must show that build's Rewards_Add, and the standard package refuses it.
 """
 import datetime
 import hashlib
@@ -71,8 +75,24 @@ def main():
     built = expand.fix_checksum(open(BUILT, 'rb').read())
     if rom != built and '--allow-stale' not in sys.argv:
         raise SystemExit('%s differs from the last assembly (PSIII_Disasm/ps3built.bin); rebuild or pass --allow-stale' % rom_path)
+    double = '--double-rewards' in sys.argv
+    try:
+        Symbols()['Rewards_Add']
+        built_double = True
+    except KeyError:
+        built_double = False
+    if double != built_double:
+        raise SystemExit('the last assembly %s double_rewards; %s' % (
+            'has' if built_double else 'lacks',
+            'pass --double-rewards' if built_double else 'build with --define double_rewards=1'))
     alternate = without_battle_parallax(src, rom)
     name = 'PS3_Retranslation_v%s' % ver
+    edition = ''
+    out_name = 'Phantasy Star III - English Retranslation v' + ver
+    if double:
+        name += '_2x_XP_Meseta'
+        edition = ' (2x XP and Meseta edition)'
+        out_name += ' (2x XP and Meseta)'
     out = os.path.join(ROOT, 'release', name)
     os.makedirs(out, exist_ok=True)
     patch_path = os.path.join(out, name + '.bps')
@@ -89,12 +109,14 @@ def main():
     open(os.path.join(out, alternate_name), 'wb').write(alternate_patch)
     webpatch.render_patcher(patch, os.path.join(out, 'Patcher.html'),
                             template=os.path.join(ROOT, 'release', 'patcher_template.html'),
-                            tokens={'TITLE': 'Phantasy Star III: English Retranslation', 'SUBTITLE': 'v' + ver,
+                            tokens={'TITLE': 'Phantasy Star III: English Retranslation', 'SUBTITLE': 'v' + ver + edition,
                                     'GAME': 'Phantasy Star III - Generations of Doom (USA, Europe)',
                                     'PATCH': name + '.bps',
-                                    'OUT_NAME': 'Phantasy Star III - English Retranslation v' + ver,
+                                    'OUT_NAME': out_name,
                                     'README_NOTE': '', 'HINT': ''})
-    tokens = {'VERSION': ver, 'DATE': datetime.date.today().isoformat(), 'PATCH': name + '.bps',
+    extra = ('\n  Battle rewards ...... twice the XP and meseta from every battle'
+             if double else '')
+    tokens = {'VERSION': ver, 'EDITION': edition, 'EXTRA_CHANGES': extra, 'DATE': datetime.date.today().isoformat(), 'PATCH': name + '.bps',
               'ALT_PATCH': alternate_name,
               'OUT_CHECKSUM': '%04X' % expand.checksum(rom)}
     for k, v in hashes(src).items():

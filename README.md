@@ -122,6 +122,16 @@ the original US battle background scrolling, offline `Patcher.html` for the
 standard patch that also accepts `.smd`, and a readme with both output hashes)
 and zips it.
 
+The 2x XP and meseta edition is a separate build and package:
+
+```bash
+python tools/sourcebuild.py ps3en_2x.bin --define double_rewards=1
+python tools/release.py 1.0 --rom ps3en_2x.bin --double-rewards
+```
+
+writes `release/PS3_Retranslation_v1.0_2x_XP_Meseta/`. `release.py` checks the
+ROM against the last assembly, so package each edition right after building it.
+
 ## Credits and legal
 
 Translation, hacking and testing by **Excalibur_Z**, with Claude (Anthropic)

@@ -82,3 +82,11 @@ vwf_battle = 1
 ; 16-px line, at a rate set by the "message scrolling speed" option (needs
 ; vwf_dialogue). 0: the stock one-step page change.
 smooth_scroll = 1
+
+; Double the XP and meseta earned from battles (an optional "2x rewards"
+; edition; the standard release keeps the stock amounts). The victory message
+; shows the doubled totals. Turn it on without editing this file with
+; python tools/sourcebuild.py out.bin --define double_rewards=1
+	ifndef double_rewards
+double_rewards = 0
+	endif

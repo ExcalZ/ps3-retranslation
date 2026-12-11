@@ -17773,11 +17773,18 @@ loc_D510:
 loc_D516:
 	move.b	$14(a1), $24(a0)
 	move.w	$1A(a1), $30(a0)
+	if double_rewards
+	jsr	(Rewards_Add).l		; 2x XP and meseta (ext/rewards.asm)
+	rept 6
+	nop				; keep the stock 18 bytes so nothing moves
+	endm
+	else
 	moveq	#0, d4
 	move.w	$16(a1), d4
 	add.l	d4, $80(a6)
 	move.w	$18(a1), d4
 	add.l	d4, $84(a6)
+	endif
 	move.l	a1, $3C(a0)
 	clr.b	$25(a0)
 	rts
@@ -19932,6 +19939,12 @@ loc_ED92:
 	addq.w	#1, d0		; increase divisor by one (for sharing EXP)
 +
 	dbf	d2, loc_ED92
+	if double_rewards
+	jsr	(Rewards_XPShare).l	; d0 = each member's doubled share (ext/rewards.asm)
+	rept 5
+	nop				; keep the stock 16 bytes so nothing moves
+	endm
+	else
 	move.l	$80(a6), d1
 	divu.w	d0, d1
 	move.w	d1, d0
@@ -19939,6 +19952,7 @@ loc_ED92:
 	tst.w	d1
 	beq.s	loc_EDB2	; branch if there's no remainder in the division
 	addq.w	#1, d0		; if there's a remainder, round up result
+	endif
 loc_EDB2:
 	lea	$80(a0), a0
 	tst.w	current_hp(a0)		; is character's current HP 0?
@@ -116826,6 +116840,9 @@ TechniqueNameData_End:
 	endif
 	include "ext/shopequip.asm"
 	even
+	if double_rewards
+	include "ext/rewards.asm"	; last, so the standard extension code keeps its addresses
+	endif
 
 EndOfRom:
 	END

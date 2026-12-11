@@ -555,6 +555,25 @@ class CPU:
                                      + self._s16(self.d[op & 7] & 0xFFFF)) & 0xFFFFFF
             return False
 
+        # add.l Dm,Dn / add.l Dn,(d16,An)   (the enemy loader's reward sums)
+        if (op & 0xF1F8) in (0xD080, 0xD1A8):
+            dn = (op >> 9) & 7
+            if op & 0x0100:
+                addr = (self.a[op & 7] + self._s16(self.fetch())) & 0xFFFFFF
+                a, b = self.d[dn], self.rl(addr)
+            else:
+                a, b = self.d[op & 7], self.d[dn]
+            r = (a + b) & 0xFFFFFFFF
+            self.C = self.X = (a + b) > 0xFFFFFFFF
+            self.V = bool(~(a ^ b) & (a ^ r) & 0x80000000)
+            self.Z = (r == 0)
+            self.N = bool(r & 0x80000000)
+            if op & 0x0100:
+                self.wl(addr, r)
+            else:
+                self.d[dn] = r
+            return False
+
         # add.w Dn,Dm
         if (op & 0xF1F8) == 0xD040:
             v = (self.d[(op >> 9) & 7] + self.d[op & 7]) & 0xFFFF
